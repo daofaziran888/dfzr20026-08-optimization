@@ -8,6 +8,8 @@ from app.services.repair import RepairService
 from app.services.part import PartService
 from app.services.annual import AnnualService
 from app.services.rescue import RescueService
+from app.services.rescue_report import RescueReportService
+from app.services.followup import FollowupService
 from app.services.contract import ContractService
 from app.services.dispatch import DispatchService
 from app.services.endpoint import EndpointService
@@ -30,6 +32,8 @@ SERVICES: dict[str, BaseModuleService] = {
     "part": PartService(),
     "annual": AnnualService(),
     "rescue": RescueService(),
+    "rescue_report": RescueReportService(),
+    "followup": FollowupService(),
     "contract": ContractService(),
     "dispatch": DispatchService(),
     "endpoint": EndpointService(),

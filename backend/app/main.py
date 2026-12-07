@@ -12,6 +12,7 @@ from app.dispatch_feature import router as feature_router
 from app.dispatch_business import router as business_router
 from app.analysis import router as analysis_router
 from app.intake import router as intake_router
+from app.rescue_workflow import router as rescue_workflow_router
 from app.config import settings
 from app.routers import ROUTERS
 from app.store import store
@@ -40,9 +41,12 @@ def overview() -> dict[str, object]:
 
 # 资源路由含 /api/{module}，必须放在 health / overview 之后注册，
 # 否则固定路径会被动态路径抢先匹配。
+# 救援接续工作流含 /api/rescue、/api/repairs/{id}/followups 等固定/半固定路径，
+# 必须在通配资源路由（/api/{module}）之前注册，避免被动态路径抢先匹配。
 app.include_router(feature_router)
 app.include_router(business_router)
 app.include_router(analysis_router)
 app.include_router(intake_router)
+app.include_router(rescue_workflow_router)
 for module in ROUTERS:
     app.include_router(module.router)
